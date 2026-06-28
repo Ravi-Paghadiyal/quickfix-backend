@@ -188,6 +188,7 @@ public class ProviderService {
             dto.setPaymentStatus(booking.getPayment().getPaymentStatus());
             dto.setBookingId(booking.getBookingId());
             dto.setAmount(booking.getPayment().getAmount());
+            dto.setPhone(booking.getCustomer().getPhone());
 
 
             acceptedProviderBookings.add(dto);
@@ -258,6 +259,7 @@ public class ProviderService {
             if(review.getCustomer() != null){
                 dto.setName(review.getCustomer().getName());
             }
+            dto.setRating(review.getRatings());
 
             providerReviewListFromCustomers.add(dto);
         }

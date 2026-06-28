@@ -17,4 +17,5 @@ public class ProviderReviewListFromCustomers {
     private Long customerId;
     private Long reviewId;
     private String comment;
+    private int rating;
 }

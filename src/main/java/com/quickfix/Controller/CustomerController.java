@@ -68,18 +68,28 @@ public class CustomerController {
     }
 
     @GetMapping("/get/ApprovedProviders")
-    public ResponseEntity<List<ServiceProvider>> getProvidersDetails(){
-        List<ServiceProvider> listOfProvider = customerService.getApprovedProvider();
+    public ResponseEntity<List<ServiceProvidersListForCustomersDashboard>> getProvidersDetails(){
+
+        List<ServiceProvidersListForCustomersDashboard> listOfProvider =
+                customerService.getApprovedProvider();
+
         if(listOfProvider == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-        return ResponseEntity.status(HttpStatus.OK).body(listOfProvider);
+
+        return ResponseEntity.ok(listOfProvider);
     }
 
     /*Customer Booking API */
     @PostMapping("create/booking")
     public ResponseEntity<Booking> createBooking(@RequestBody CreateBookingCustomer createBookingCustomer){
         return ResponseEntity.status(HttpStatus.OK).body(customerService.createBooking(createBookingCustomer));
+    }
+
+    @PutMapping("/cancel/booking/{bookingId}")
+    public ResponseEntity<Boolean> cancelBooking(@PathVariable Long bookingId) {
+        boolean result = customerService.cancelBooking(bookingId);
+        return ResponseEntity.ok(result);
     }
 
    /* *//*Customers Bookings Details*//*

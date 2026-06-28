@@ -20,4 +20,5 @@ public class AcceptedProviderBookings {
     private BookingStatus bookingStatus;
     private PaymentStatus paymentStatus;
     private double amount;
+    private String phone;
 }

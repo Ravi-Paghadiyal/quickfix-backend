@@ -20,5 +20,6 @@ public class CustomerAllReviewList {
     private String comment;
     private LocalDateTime date;
     private Long bookingId;
+    private int ratings;
 
 }

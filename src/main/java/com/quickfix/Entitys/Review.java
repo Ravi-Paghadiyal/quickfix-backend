@@ -20,19 +20,24 @@ public class Review {
 
     @ManyToOne
     @JsonIgnore
-    @JoinColumn(name = "customer_id")
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
     @ManyToOne
-    @JoinColumn(name = "booking_id")
+    @JoinColumn(name = "booking_id", nullable = false)
     private Booking booking;
-
 
     @ManyToOne
     @JsonIgnore
-    @JoinColumn(name = "provider_id")
+    @JoinColumn(name = "provider_id", nullable = false)
     private ServiceProvider provider;
 
+    @Column(nullable = false, length = 255)
     private String comment;
-    private LocalDateTime  date;
+
+    @Column(nullable = false,length = 5)
+    private int ratings;
+
+    @Column(nullable = false)
+    private LocalDateTime date;
 }

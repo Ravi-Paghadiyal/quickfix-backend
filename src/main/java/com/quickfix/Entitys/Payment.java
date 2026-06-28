@@ -22,19 +22,23 @@ public class Payment {
 
     @JsonIgnore
     @OneToOne
-    @JoinColumn(name = "booking_id", unique = true,nullable = false)
+    @JoinColumn(name = "booking_id", nullable = false, unique = true)
     private Booking booking;
 
     @Column(nullable = false)
     private Double amount;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PaymentMethod method;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PaymentStatus paymentStatus;
 
+    @Column(unique = true, nullable = false, length = 100)
     private String transactionId;
 
+    
     private LocalDateTime paymentDate;
 }

@@ -73,8 +73,53 @@ public class CustomerService {
     }
 
     /*Return All Approved Service Providers Details On Customers Dashboard*/
-    public List<ServiceProvider> getApprovedProvider() {
-        return serviceProviderRepo.findByVerifiedStatusAndProviderActiveStatus(VerifiedStatus.APPROVED, ProviderActiveStatus.ACTIVE);
+    public List<ServiceProvidersListForCustomersDashboard> getApprovedProvider() {
+
+        List<ServiceProvider> lists = serviceProviderRepo
+                .findByVerifiedStatusAndProviderActiveStatus(
+                        VerifiedStatus.APPROVED,
+                        ProviderActiveStatus.ACTIVE
+                );
+
+        List<ServiceProvidersListForCustomersDashboard> result = new ArrayList<>();
+
+        for (ServiceProvider serviceProvider : lists) {
+
+            ServiceProvidersListForCustomersDashboard dto =
+                    new ServiceProvidersListForCustomersDashboard();
+
+            dto.setProviderId(serviceProvider.getProviderId());
+            dto.setName(serviceProvider.getName());
+            dto.setAddress(serviceProvider.getAddress());
+            dto.setAmount(serviceProvider.getAmount());
+            dto.setDescription(serviceProvider.getDescription());
+            dto.setExperience(serviceProvider.getExperience());
+            dto.setServiceName(serviceProvider.getServiceName());
+
+
+            List<Review> reviews =
+                    reviewRepo.findByProviderProviderId(serviceProvider.getProviderId());
+
+            if (!reviews.isEmpty()) {
+
+                int total = 0;
+
+                for (Review r : reviews) {
+                    total += r.getRatings();
+                }
+
+                double avg = (double) total / reviews.size();
+
+                dto.setRating((int) Math.round(avg));
+
+            } else {
+                dto.setRating(0);
+            }
+
+            result.add(dto);
+        }
+
+        return result;
     }
 
     /*Customer Create Booking */
@@ -100,10 +145,22 @@ public class CustomerService {
         payment.setMethod(createBookingCustomer.getMethod());
         payment.setAmount(serviceProvider.getAmount());
         payment.setPaymentStatus(PaymentStatus.PENDING);
+        payment.setTransactionId("TEMP_" + System.currentTimeMillis());
 
         paymentRepo.save(payment);
 
         return savedBooking;
+    }
+
+    public boolean cancelBooking(Long bookingId) {
+        Booking booking = bookingRepo.findById(bookingId).orElse(null);
+
+        if (booking == null) return false;
+
+        booking.setStatus(BookingStatus.CANCELLED);
+        bookingRepo.save(booking);
+
+        return true;
     }
 
     /*Customers Bookings */
@@ -167,6 +224,7 @@ public class CustomerService {
         Review review = new Review();
 
         review.setComment(customerReview.getComment());
+        review.setRatings(customerReview.getRating());
 
         Customer customer = customerRepo.findById(customerReview.getCustomerId())
                 .orElseThrow(() -> new RuntimeException("Customer Not Found"));
@@ -229,6 +287,11 @@ public class CustomerService {
             dto.setProviderId(review.getProvider().getProviderId());
             if(review.getBooking() != null){
                 dto.setBookingId(review.getBooking().getBookingId());
+            }
+            if(review.getRatings() > 0){
+                dto.setRatings(review.getRatings());
+            } else {
+                dto.setRatings(0);
             }
 
             customerAllReviewLists.add(dto);

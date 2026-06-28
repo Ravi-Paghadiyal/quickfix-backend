@@ -17,4 +17,5 @@ public class CustomerMakeReview {
     private Long providerId;
     private String comment;
     private Long bookingId;
+    private int rating;
 }

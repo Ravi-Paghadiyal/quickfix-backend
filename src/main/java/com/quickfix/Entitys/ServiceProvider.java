@@ -8,7 +8,6 @@ import lombok.*;
 
 import java.util.List;
 
-
 @Entity
 @Table(name = "service_providers")
 @Getter
@@ -21,46 +20,46 @@ public class ServiceProvider {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long providerId;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 30)
     private String email;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 15)
     private String password;
 
-    @Column(unique = true,length = 15)
+    @Column(unique = true, nullable = false, length = 15)
     private String phone;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 255)
     private String address;
 
-    @Column(nullable = false)
+    @Column(nullable = false,length = 3)
     private Integer experience;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String serviceName;
 
-    @Column(nullable = false)
+    @Column(nullable = false,length = 50)
     private Double amount;
 
-    @Column(length = 1000)
+    @Column(nullable = false, length = 255)
     private String description;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private VerifiedStatus verifiedStatus;
 
-    @Column(name = "provider_active_status",nullable = false)
     @Enumerated(EnumType.STRING)
-    private ProviderActiveStatus providerActiveStatus = ProviderActiveStatus.ACTIVE;
+    @Column(name = "provider_active_status", nullable = false)
+    private ProviderActiveStatus providerActiveStatus;
 
     @JsonIgnore
     @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL)
     private List<Booking> bookings;
 
-    @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL)
     @JsonIgnore
+    @OneToMany(mappedBy = "provider", cascade = CascadeType.ALL)
     private List<Review> reviews;
-
 }
